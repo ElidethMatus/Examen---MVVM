@@ -1,0 +1,78 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Examen2_Programacion_T32511054.ViewModels"
+             x:Class="Examen2_Programacion_T32511054.Views.MainPage"
+             Title="Calculo de descuento de productos">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <Label Text="----Calculo del precio (Posible descuento)----"
+                   FontFamily="OpenSansSemibold"
+                   FontSize="22"
+                   HorizontalOptions="Center"/>
+
+            <Entry Placeholder="Producto 1 Lps"
+                   Keyboard="Numeric"
+                   Text="{Binding Producto1}" />
+
+            <Entry Placeholder="Producto 2 Lps"
+                   Keyboard="Numeric"
+                   Text="{Binding Producto2}" />
+
+            <Entry Placeholder="Producto 3 Lps"
+                   Keyboard="Numeric"
+                   Text="{Binding Producto3}" />
+
+            <Frame BorderColor="LightGray" Padding="15" CornerRadius="12">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Resultados"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           HorizontalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="2*,3*" RowDefinitions="Auto,Auto,Auto">
+                        <Label Text="Subtotal:" Grid.Row="0" Grid.Column="0"/>
+                        <Label Text="{Binding Subtotal, StringFormat='L {0:F2}'}"
+                               Grid.Row="0" Grid.Column="1"
+                               FontAttributes="Bold"/>
+
+                        <Label Text="Descuento:" Grid.Row="1" Grid.Column="0"/>
+                        <Label Text="{Binding DescuentoAplicado, StringFormat='{0:P0}'}"
+                               Grid.Row="1" Grid.Column="1"
+                               FontAttributes="Bold"/>
+
+                        <Label Text="Total a Pagar:" Grid.Row="2" Grid.Column="0"/>
+                        <Label Text="{Binding TotalPorPagar, StringFormat='L {0:F2}'}"
+                               Grid.Row="2" Grid.Column="1"
+                               FontAttributes="Bold"
+                               TextColor="ForestGreen"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <HorizontalStackLayout Spacing="15"
+                                   HorizontalOptions="Center">
+                <Button Text="Calcular"
+                        Command="{Binding CalcularCommand}"
+                        BackgroundColor="DimGray"
+                        TextColor="White"
+                        CornerRadius="10"
+                        WidthRequest="120"/>
+
+                <Button Text="Limpiar"
+                        Command="{Binding LimpiarCommand}"
+                        BackgroundColor="MidnightBlue"
+                        TextColor="AntiqueWhite"
+                        CornerRadius="10"
+                        WidthRequest="120"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
